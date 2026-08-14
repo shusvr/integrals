@@ -7,6 +7,7 @@
 	import { Progress } from '$lib/components/ui/progress';
 	import Tex from '$lib/components/Math.svelte';
 	import { quiz } from '$lib/state/quiz.svelte';
+	import { settings } from '$lib/state/settings.svelte';
 	import { categoryLabels } from '$lib/formulas';
 	import { cn } from '$lib/utils';
 
@@ -66,9 +67,15 @@
 				{/each}
 			</Card.Content>
 			<Card.Footer class="flex justify-end">
-				<Button size="lg" disabled={!quiz.answered} onclick={() => quiz.next()}>
-					{quiz.index + 1 === quiz.total ? 'See results' : 'Next question'}
-				</Button>
+				{#if settings.failFast && quiz.answered && quiz.picked !== quiz.current?.correctIndex}
+					<Button size="lg" variant="destructive" onclick={() => quiz.start()}>
+						Restart
+					</Button>
+				{:else}
+					<Button size="lg" disabled={!quiz.answered} onclick={() => quiz.next()}>
+						{quiz.index + 1 === quiz.total ? 'See results' : 'Next question'}
+					</Button>
+				{/if}
 			</Card.Footer>
 		</Card.Root>
 	{:else if quiz.phase === 'finished'}

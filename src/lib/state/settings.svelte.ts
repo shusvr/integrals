@@ -36,11 +36,20 @@ function detectTheme(): Theme {
 
 const NOTATION_KEY = 'formula-trainer:notation';
 const THEME_KEY = 'formula-trainer:theme';
+const FAIL_FAST_KEY = 'formula-trainer:fail-fast';
 
 function load<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
 	if (typeof localStorage === 'undefined') return fallback;
 	const v = localStorage.getItem(key);
 	return v && (allowed as readonly string[]).includes(v) ? (v as T) : fallback;
+}
+
+function loadBool(key: string, fallback: boolean): boolean {
+	if (typeof localStorage === 'undefined') return fallback;
+	const v = localStorage.getItem(key);
+	if (v === '1') return true;
+	if (v === '0') return false;
+	return fallback;
 }
 
 function save(key: string, value: string) {
@@ -51,11 +60,13 @@ function save(key: string, value: string) {
 function createSettings() {
 	let notation = $state<Notation>(load(NOTATION_KEY, ['ru', 'en'] as const, detectNotation()));
 	let theme = $state<Theme>(load(THEME_KEY, ['light', 'dark'] as const, detectTheme()));
+	let failFast = $state<boolean>(loadBool(FAIL_FAST_KEY, false));
 
 	if (typeof window !== 'undefined') {
 		$effect.root(() => {
 			$effect(() => save(NOTATION_KEY, notation));
 			$effect(() => save(THEME_KEY, theme));
+			$effect(() => save(FAIL_FAST_KEY, failFast ? '1' : '0'));
 		});
 	}
 
@@ -77,6 +88,12 @@ function createSettings() {
 		},
 		toggleTheme() {
 			theme = theme === 'dark' ? 'light' : 'dark';
+		},
+		get failFast() {
+			return failFast;
+		},
+		set failFast(v: boolean) {
+			failFast = v;
 		}
 	};
 }

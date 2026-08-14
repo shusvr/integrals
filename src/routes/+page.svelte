@@ -5,6 +5,7 @@
 	import Sun from '@lucide/svelte/icons/sun';
 	import Moon from '@lucide/svelte/icons/moon';
 	import { Button } from '$lib/components/ui/button';
+	import { Checkbox } from '$lib/components/ui/checkbox';
 	import { Switch } from '$lib/components/ui/switch';
 	import Tex from '$lib/components/Math.svelte';
 	import { quiz } from '$lib/state/quiz.svelte';
@@ -107,12 +108,21 @@
 		{/each}
 	</section>
 
-	<Button
-		class="w-full"
-		size="lg"
-		disabled={quiz.selectedList.length === 0}
-		onclick={start}
-	>
-		Start quiz
-	</Button>
+	<div class="space-y-3">
+		<Button
+			class="w-full"
+			size="lg"
+			disabled={quiz.selectedList.length === 0}
+			onclick={start}
+		>
+			Start quiz
+		</Button>
+		<label class="flex items-center justify-center gap-2 text-sm font-medium select-none">
+			<Checkbox
+				checked={settings.failFast}
+				onCheckedChange={(v) => (settings.failFast = v === true)}
+			/>
+			Restart on first mistake
+		</label>
+	</div>
 </main>
