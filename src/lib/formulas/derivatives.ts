@@ -21,6 +21,15 @@ export const derivatives: Formula[] = [
 		]
 	},
 	{
+		prompt: String.raw`\bigl(\sqrt{x}\bigr)' \;=\; ?`,
+		correct: String.raw`\dfrac{1}{2\sqrt{x}}`,
+		distractors: [
+			String.raw`\dfrac{1}{\sqrt{x}}`,
+			String.raw`-\dfrac{1}{2\sqrt{x}}`,
+			String.raw`2\sqrt{x}`
+		]
+	},
+	{
 		prompt: String.raw`\left(\dfrac{1}{x}\right)' \;=\; ?`,
 		correct: String.raw`-\dfrac{1}{x^{2}}`,
 		distractors: [
@@ -91,6 +100,24 @@ export const derivatives: Formula[] = [
 			String.raw`\dfrac{1}{\sin^{2} x}`,
 			String.raw`-\dfrac{1}{\cos^{2} x}`,
 			String.raw`\dfrac{1}{\cos^{2} x}`
+		]
+	},
+	{
+		prompt: String.raw`(\arcsin x)' \;=\; ?`,
+		correct: String.raw`\dfrac{1}{\sqrt{1-x^{2}}}`,
+		distractors: [
+			String.raw`-\dfrac{1}{\sqrt{1-x^{2}}}`,
+			String.raw`\dfrac{1}{1+x^{2}}`,
+			String.raw`\dfrac{1}{\sqrt{1+x^{2}}}`
+		]
+	},
+	{
+		prompt: String.raw`(\arccos x)' \;=\; ?`,
+		correct: String.raw`-\dfrac{1}{\sqrt{1-x^{2}}}`,
+		distractors: [
+			String.raw`\dfrac{1}{\sqrt{1-x^{2}}}`,
+			String.raw`-\dfrac{1}{1+x^{2}}`,
+			String.raw`-\dfrac{1}{\sqrt{1+x^{2}}}`
 		]
 	},
 	{
