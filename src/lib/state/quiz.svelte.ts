@@ -2,8 +2,33 @@ import { buildQuiz, type Category, type Question } from '$lib/formulas';
 
 type Phase = 'setup' | 'playing' | 'finished';
 
+const CATEGORIES: readonly Category[] = ['integrals', 'derivatives', 'trigonometry'];
+const SELECTED_KEY = 'formula-trainer:selected';
+
+function loadSelected(): Set<Category> {
+	if (typeof localStorage === 'undefined') return new Set(['integrals']);
+	const raw = localStorage.getItem(SELECTED_KEY);
+	if (!raw) return new Set(['integrals']);
+	try {
+		const parsed: unknown = JSON.parse(raw);
+		if (!Array.isArray(parsed)) return new Set(['integrals']);
+		const valid = parsed.filter((v): v is Category => CATEGORIES.includes(v as Category));
+		return new Set(valid);
+	} catch {
+		return new Set(['integrals']);
+	}
+}
+
 function createQuizState() {
-	let selected = $state<Set<Category>>(new Set(['integrals']));
+	let selected = $state<Set<Category>>(loadSelected());
+
+	if (typeof window !== 'undefined') {
+		$effect.root(() => {
+			$effect(() => {
+				localStorage.setItem(SELECTED_KEY, JSON.stringify(Array.from(selected)));
+			});
+		});
+	}
 	let phase = $state<Phase>('setup');
 	let questions = $state<Question[]>([]);
 	let index = $state(0);
